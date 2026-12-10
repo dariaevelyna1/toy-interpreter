@@ -19,7 +19,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// The A4 examples (Ex6-Ex10 of the lab = ex7-ex11 in Examples), run through the controller.
+
 class HeapExamplesTest {
 
     @TempDir

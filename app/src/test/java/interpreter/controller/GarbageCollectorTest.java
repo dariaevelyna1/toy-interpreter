@@ -33,19 +33,19 @@ class GarbageCollectorTest {
     void unsafeCollectorRemovesLocationReachableOnlyThroughHeap() {
         Set<Integer> roots = GarbageCollector.getAddrFromSymTable(symTable);
         Map<Integer, IValue> kept = GarbageCollector.unsafeGarbageCollector(roots, heap);
-        assertEquals(Set.of(2, 3), kept.keySet());   // 1 is wrongly removed
+        assertEquals(Set.of(2, 3), kept.keySet());
     }
 
     @Test
     void keepsTheLocationsReachableThroughTheHeap() {
         Set<Integer> roots = GarbageCollector.getAddrFromSymTable(symTable);
         Map<Integer, IValue> kept = GarbageCollector.safeGarbageCollector(roots, heap);
-        assertEquals(Set.of(1, 2, 3), kept.keySet());   // 4 is garbage, 1 is not
+        assertEquals(Set.of(1, 2, 3), kept.keySet());
     }
 
     @Test
     void reachableAddressesFollowsALongChain() {
-        // 1 -> 2 -> 3 -> 4 (an int), and 5 is unreachable
+
         Map<Integer, IValue> chain = Map.of(
                 1, new RefValue(2, new RefType(new RefType(new IntType()))),
                 2, new RefValue(3, new RefType(new IntType())),

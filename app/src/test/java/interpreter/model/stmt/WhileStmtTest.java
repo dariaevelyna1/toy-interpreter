@@ -17,9 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class WhileStmtTest {
 
-    // int v; v = start; int count;
-    // while (v > 0) (count = count + 1; v = v - 1)
-    // -> count = number of times the body ran
+
     private int runLoop(int start) throws MyException {
         IStmt program =
                 new CompStmt(new VarDeclStmt("v", new IntType()),

@@ -1,0 +1,57 @@
+ExeStack:
+(int a; (new(a, 2); print(a)))
+SymTable:
+Out:
+FileTable:
+Heap:
+
+ExeStack:
+(new(a, 2); print(a))
+int a
+SymTable:
+Out:
+FileTable:
+Heap:
+
+ExeStack:
+(new(a, 2); print(a))
+int a
+SymTable:
+Out:
+FileTable:
+Heap:
+
+ExeStack:
+(new(a, 2); print(a))
+SymTable:
+a --> 0
+Out:
+FileTable:
+Heap:
+
+ExeStack:
+(new(a, 2); print(a))
+SymTable:
+a --> 0
+Out:
+FileTable:
+Heap:
+
+ExeStack:
+print(a)
+new(a, 2)
+SymTable:
+a --> 0
+Out:
+FileTable:
+Heap:
+
+ExeStack:
+print(a)
+new(a, 2)
+SymTable:
+a --> 0
+Out:
+FileTable:
+Heap:
+

@@ -8,10 +8,11 @@ import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public record CloseRFileStmt(IExp exp) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         if (!(exp.eval(state.getSymTable(), state.getHeap()) instanceof StringValue filename)) {
             throw new StatementException("the parameter is not a string");
         }
@@ -25,6 +26,6 @@ public record CloseRFileStmt(IExp exp) implements IStmt {
             throw new StatementException(e.getMessage());
         }
         state.getFileTable().remove(filename);
-        return state;
+        return Optional.empty();
     }
 }

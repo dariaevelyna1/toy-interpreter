@@ -69,9 +69,7 @@ public class Examples {
                                                     new PrintStmt(new VarExp("c"))
                                             ))))));
 
-    // ---------- A4 (heap and while) ----------
 
-    // A4 Ex6: Ref int v; new(v, 20); Ref Ref int a; new(a, v); print(v); print(a)
     public static final IStmt ex7 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
             new CompStmt(new NewStmt("v", new ValueExp(new IntValue(20))),
                     new CompStmt(new VarDeclStmt("a", new RefType(new RefType(new IntType()))),
@@ -79,7 +77,6 @@ public class Examples {
                                     new CompStmt(new PrintStmt(new VarExp("v")),
                                             new PrintStmt(new VarExp("a")))))));
 
-    // A4 Ex7: Ref int v; new(v, 20); Ref Ref int a; new(a, v); print(rH(v)); print(rH(rH(a)) + 5)
     public static final IStmt ex8 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
             new CompStmt(new NewStmt("v", new ValueExp(new IntValue(20))),
                     new CompStmt(new VarDeclStmt("a", new RefType(new RefType(new IntType()))),
@@ -89,7 +86,6 @@ public class Examples {
                                                     new ReadHeapExp(new ReadHeapExp(new VarExp("a"))),
                                                     new ValueExp(new IntValue(5)))))))));
 
-    // A4 Ex8: Ref int v; new(v, 20); print(rH(v)); wH(v, 30); print(rH(v) + 5)
     public static final IStmt ex9 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
             new CompStmt(new NewStmt("v", new ValueExp(new IntValue(20))),
                     new CompStmt(new PrintStmt(new ReadHeapExp(new VarExp("v"))),
@@ -98,7 +94,6 @@ public class Examples {
                                             new ReadHeapExp(new VarExp("v")),
                                             new ValueExp(new IntValue(5))))))));
 
-    // A4 Ex9: Ref int v; new(v, 20); Ref Ref int a; new(a, v); new(v, 30); print(rH(rH(a)))
     public static final IStmt ex10 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
             new CompStmt(new NewStmt("v", new ValueExp(new IntValue(20))),
                     new CompStmt(new VarDeclStmt("a", new RefType(new RefType(new IntType()))),
@@ -106,7 +101,6 @@ public class Examples {
                                     new CompStmt(new NewStmt("v", new ValueExp(new IntValue(30))),
                                             new PrintStmt(new ReadHeapExp(new ReadHeapExp(new VarExp("a")))))))));
 
-    // A4 Ex10: int v; v = 4; (while (v > 0) (print(v); v = v - 1)); print(v)
     public static final IStmt ex11 = new CompStmt(new VarDeclStmt("v", new IntType()),
             new CompStmt(new AssignStmt("v", new ValueExp(new IntValue(4))),
                     new CompStmt(new WhileStmt(
@@ -116,4 +110,11 @@ public class Examples {
                                             new VarExp("v"), new ValueExp(new IntValue(1)))))),
                             new PrintStmt(new VarExp("v")))));
 
+
+    public static final IStmt ex12 = new CompStmt(new VarDeclStmt("a", new IntType()),
+            new CompStmt(new NewStmt("a", new ValueExp(new IntValue(2))),
+                    new PrintStmt(new VarExp("a"))));
+
 }
+
+
