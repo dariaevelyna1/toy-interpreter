@@ -1,58 +1,63 @@
 package interpreter.model.adt;
 
 import interpreter.exceptions.ADTException;
-
 import java.util.HashMap;
 import java.util.Map;
 
-public class MyDictionary<K,V> implements IDictionary<K,V>{
-
-    private final Map<K,V> dict = new HashMap<K,V>();
-
+public class MyDictionary<K, V> implements IDictionary<K, V> {
+    private final Map<K, V> map = new HashMap<>();
 
     @Override
-    public V lookup(K key) throws ADTException {
-        if (!dict.containsKey(key)) {
+    public synchronized boolean isDefined(K key) {
+        return map.containsKey(key);
+    }
+
+    @Override
+    public synchronized V lookup(K key) throws ADTException {
+        if (!map.containsKey(key)) {
             throw new ADTException("key " + key + " is not defined");
         }
-        return dict.get(key);
-    }
-
-
-    @Override
-    public boolean isDefined(K key) {
-        return dict.containsKey(key);
+        return map.get(key);
     }
 
     @Override
-    public void put(K key, V value) {
-        dict.put(key, value);
+    public synchronized void put(K key, V value) {
+        map.put(key, value);
     }
 
     @Override
-    public void update(K key, V value) throws ADTException {
-        if(! dict.containsKey(key)) {
-            throw new ADTException("key not defined");
-        }
-        dict.put(key, value);
-    }
-    @Override
-    public String toString() {
-        return dict.toString();
-    }
-
-    @Override
-    public void remove(K key) throws ADTException {
-        if (!dict.containsKey(key)) {
+    public synchronized void update(K key, V value) throws ADTException {
+        if (!map.containsKey(key)) {
             throw new ADTException("key " + key + " is not defined");
         }
-        dict.remove(key);
+        map.put(key, value);
     }
 
     @Override
-    public Map<K,V> toMap() {
-        return Map.copyOf(dict);
+    public synchronized void remove(K key) throws ADTException {
+        if (!map.containsKey(key)) {
+            throw new ADTException("key " + key + " is not defined");
+        }
+        map.remove(key);
+    }
+
+    @Override
+    public synchronized Map<K, V> toMap() {
+        return new HashMap<>(map);
     }
 
 
+    @Override
+    public synchronized IDictionary<K, V> copy() {
+        MyDictionary<K, V> result = new MyDictionary<>();
+        for (Map.Entry<K, V> entry : map.entrySet()) {
+            result.put(entry.getKey(), entry.getValue());
+        }
+        return result;
+    }
+
+    @Override
+    public synchronized String toString() {
+        return map.toString();
+    }
 }

@@ -4,23 +4,21 @@ import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
 import interpreter.model.type.IType;
-import interpreter.model.value.IValue;
+
+import java.util.Optional;
 
 public record VarDeclStmt(String name, IType type) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
-        if(state.getSymTable().isDefined(name)) {
-            throw new StatementException("variable with this name already exists");
+    public Optional<PrgState> execute(PrgState state) throws MyException {
+        if (state.getSymTable().isDefined(name)) {
+            throw new StatementException("variable " + name + " is already declared");
         }
-        IValue val = type().defaultValue();
-        state.getSymTable().put(name, val);
-        return state;
+        state.getSymTable().put(name, type.defaultValue());
+        return Optional.empty();
     }
 
     @Override
     public String toString() {
         return type + " " + name;
     }
-
-
 }
