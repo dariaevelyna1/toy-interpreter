@@ -74,7 +74,7 @@ public class Controller {
             allValues.addAll(prg.getSymTable().toMap().values());
         }
         Set<Integer> roots = GarbageCollector.getAddrFromSymTable(allValues);
-        IHeap heap = prgList.getFirst().getHeap();          // one heap, shared by all threads
+        IHeap heap = prgList.getFirst().getHeap();
         heap.setContent(GarbageCollector.safeGarbageCollector(roots, heap.getContent()));
     }
 

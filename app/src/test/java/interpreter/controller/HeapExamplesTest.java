@@ -1,6 +1,5 @@
 package interpreter.controller;
 
-import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.type.IntType;
@@ -17,7 +16,8 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 class HeapExamplesTest {
@@ -25,7 +25,7 @@ class HeapExamplesTest {
     @TempDir
     Path dir;
 
-    private PrgState run(IStmt program) throws MyException {
+    private PrgState run(IStmt program)  throws Exception  {
         PrgState state = PrgState.of(program);
         var repo = new Repository(state, dir.resolve("log.txt").toString());
         new Controller(repo, false).allStep();
@@ -33,7 +33,7 @@ class HeapExamplesTest {
     }
 
     @Test
-    void labEx6PrintsTheTwoReferences() throws MyException {
+    void labEx6PrintsTheTwoReferences() throws Exception {
         PrgState state = run(Examples.ex7);
         assertEquals(Map.of(1, new IntValue(20), 2, new RefValue(1, new IntType())),
                 state.getHeap().getContent());
@@ -44,26 +44,26 @@ class HeapExamplesTest {
     }
 
     @Test
-    void labEx7Prints20And25() throws MyException {
+    void labEx7Prints20And25() throws Exception    {
         PrgState state = run(Examples.ex8);
         assertEquals(List.of(new IntValue(20), new IntValue(25)), state.getOut().toList());
     }
 
     @Test
-    void labEx8Prints20And35() throws MyException {
+    void labEx8Prints20And35() throws Exception  {
         PrgState state = run(Examples.ex9);
         assertEquals(Map.of(1, new IntValue(30)), state.getHeap().getContent());
         assertEquals(List.of(new IntValue(20), new IntValue(35)), state.getOut().toList());
     }
 
     @Test
-    void labEx9Prints20WithTheSafeCollector() throws MyException {
+    void labEx9Prints20WithTheSafeCollector() throws Exception {
         PrgState state = run(Examples.ex10);
         assertEquals(List.of(new IntValue(20)), state.getOut().toList());
     }
 
     @Test
-    void labEx10Prints43210() throws MyException {
+    void labEx10Prints43210() throws Exception  {
         PrgState state = run(Examples.ex11);
         assertEquals(List.of(new IntValue(4), new IntValue(3), new IntValue(2),
                 new IntValue(1), new IntValue(0)), state.getOut().toList());
