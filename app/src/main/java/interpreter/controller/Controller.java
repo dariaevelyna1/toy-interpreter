@@ -33,9 +33,10 @@ public class Controller {
                 .collect(Collectors.toList());
     }
 
+
     void oneStepForAllPrg(List<PrgState> prgList) throws MyException, InterruptedException {
         for (PrgState prg : prgList) {
-            repo.logPrgStateExec(prg);                      // before the step
+            repo.logPrgStateExec(prg);
         }
 
         List<Callable<Optional<PrgState>>> callList = new ArrayList<>();
